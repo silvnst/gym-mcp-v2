@@ -47,14 +47,14 @@ export default function PlansPage() {
       <li key={plan.id}>
         <Card className="space-y-3">
           <div className="flex justify-between items-start gap-3">
-            <div className="min-w-0">
+            <Link href={`/plans/${plan.id}`} className="min-w-0 flex-1 rounded-[10px]" data-testid={`link-plan-${plan.id}`}>
               <h2 className="font-display font-extrabold text-[22px] leading-[26px] truncate" data-testid={`text-plan-name-${plan.id}`}>
                 {cleanName(plan.name)}
               </h2>
               <p className="text-[13px] text-bp-muted mt-0.5">
                 {exercises.length} {exercises.length === 1 ? "exercise" : "exercises"}, {lastDoneLabel(lastDone.get(plan.id)?.date)}
               </p>
-            </div>
+            </Link>
             <Link
               href={`/plans/${plan.id}/edit`}
               data-testid={`button-edit-plan-${plan.id}`}
@@ -65,18 +65,20 @@ export default function PlansPage() {
               <Pencil className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
-          <ul className="space-y-1.5 text-sm">
-            {groups.map((g, i) => (
-              <li key={i} className="flex gap-2 items-baseline">
-                {g.group && g.items.length > 1 ? (
-                  <span className="shrink-0 text-[11px] font-bold px-1.5 rounded bg-bp-surface-2 leading-5">{g.group}</span>
-                ) : (
-                  <span className="shrink-0 w-[22px]" aria-hidden="true" />
-                )}
-                <span className="min-w-0">{g.items.map((e) => e.name).join(", ")}</span>
-              </li>
-            ))}
-          </ul>
+          <Link href={`/plans/${plan.id}`} className="block rounded-[10px]" tabIndex={-1} aria-hidden="true">
+            <ul className="space-y-1.5 text-sm">
+              {groups.map((g, i) => (
+                <li key={i} className="flex gap-2 items-baseline">
+                  {g.group && g.items.length > 1 ? (
+                    <span className="shrink-0 text-[11px] font-bold px-1.5 rounded bg-bp-surface-2 leading-5">{g.group}</span>
+                  ) : (
+                    <span className="shrink-0 w-[22px]" aria-hidden="true" />
+                  )}
+                  <span className="min-w-0">{g.items.map((e) => e.name).join(", ")}</span>
+                </li>
+              ))}
+            </ul>
+          </Link>
           <div className="flex gap-2">
             <Chip
               pressed={plan.active}

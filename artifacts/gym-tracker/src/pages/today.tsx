@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { format, startOfWeek, addDays, isSameDay, parseISO } from "date-fns";
-import { Clock, Play, ArrowRight } from "lucide-react";
+import { Clock, Play, ArrowRight, ChevronRight } from "lucide-react";
 import { useListPlans, useListSessions, useGetBests, type PlanWithExercises } from "@workspace/api-client-react";
 import { useProfile } from "@/lib/profile";
 import { ProfileAvatar } from "@/components/profile-gate";
@@ -155,8 +155,15 @@ function UpNext({ plan, onStart, isPending }: { plan: PlanWithExercises; onStart
             {g.items[0]?.targetWeightKg != null && <span className="text-bp-muted tabular shrink-0">{formatKg(g.items[0].targetWeightKg)} kg</span>}
           </li>
         ))}
-        {groups.length > rows.length && <li className="text-bp-muted">{groups.length - rows.length} more</li>}
       </ul>
+      <Link
+        href={`/plans/${plan.id}`}
+        data-testid="link-view-next"
+        className="flex items-center justify-between gap-2 min-h-11 px-3.5 rounded-[10px] bg-bp-surface-2 text-sm font-bold"
+      >
+        {groups.length > rows.length ? `See all ${exercises.length} exercises` : "See whole plan"}
+        <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+      </Link>
       <BpButton variant="cta" onClick={onStart} disabled={isPending} data-testid="button-start-next">
         <Play className="w-4 h-4 fill-current" aria-hidden="true" />
         {isPending ? "Starting" : "Start workout"}

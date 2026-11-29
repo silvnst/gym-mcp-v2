@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLocation, useParams, Link } from "wouter";
+import { useLocation, useParams } from "wouter";
+import { useGoBack } from "@/lib/go-back";
 import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -69,6 +70,7 @@ const labelCls = "block text-[13px] font-bold text-bp-muted mb-1.5";
 
 export default function PlanFormPage() {
   const [, setLocation] = useLocation();
+  const goBack = useGoBack("/plans");
   const params = useParams();
   const planId = params.id as string | undefined;
   const isEditing = !!planId;
@@ -119,7 +121,9 @@ export default function PlanFormPage() {
     if (planId) queryClient.invalidateQueries({ queryKey: getGetPlanQueryKey(planId) });
     if (undoId) offerUndo(undoId, title);
     else toast({ title });
-    setLocation("/plans");
+    // A deleted plan has no screen to return to; otherwise back to where editing started
+    if (undoId) setLocation("/plans");
+    else goBack();
   };
 
   const onSubmit = (data: PlanFormValues) => {
@@ -163,9 +167,9 @@ export default function PlanFormPage() {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 pb-4" noValidate>
       <div className="flex justify-between items-center gap-3 -mt-2">
-        <Link href="/plans" aria-label="Back to plans" title="Back" className="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-[10px] bg-bp-surface-2">
+        <button type="button" onClick={goBack} aria-label="Back" title="Back" className="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-[10px] bg-bp-surface-2">
           <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" />
-        </Link>
+        </button>
         <h1 className="font-sans font-bold text-base">{isEditing ? "Edit plan" : "New plan"}</h1>
         {isEditing ? (
           <BpButton variant="danger" className="min-h-11" onClick={() => setConfirmDelete(true)}>

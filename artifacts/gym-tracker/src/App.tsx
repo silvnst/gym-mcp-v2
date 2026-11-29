@@ -9,6 +9,7 @@ import { Redirect } from "wouter";
 import TodayPage from "@/pages/today";
 import PlansPage from "@/pages/plans";
 import PlanFormPage from "@/pages/plan-form";
+import PlanViewPage from "@/pages/plan-view";
 import SessionPage from "@/pages/session";
 import HistoryPage from "@/pages/history";
 import ProgressPage from "@/pages/progress";
@@ -39,6 +40,7 @@ function Router() {
         <Route path="/plans" component={PlansPage} />
         <Route path="/plans/new" component={PlanFormPage} />
         <Route path="/plans/:id/edit" component={PlanFormPage} />
+        <Route path="/plans/:id" component={PlanViewPage} />
         <Route path="/progress" component={ProgressPage} />
         <Route path="/start">
           <Redirect to="/" />
